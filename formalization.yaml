@@ -2,8 +2,8 @@
 version: "v0.4"
 
 project:
-  name: "Lean 4 proof of optimization constant C_51a_v2"
-  description: "Lean 4.36.0 + Mathlib formalization certifying C_51a_v2 for Terence Tao optimizationproblems constant 51a."
+  name: "Fixed-parameter reciprocal-supremum lower bound for the He-Tang trigonometric series (C_51a_v2)"
+  description: "Lean 4.36.0 + Mathlib formalization proving a 100-digit rational lower bound B_new = 5850788196745135931824038724393763529047293498518380597609699394478025833748517738810673894597904641 / 10^100 on the reciprocal of the supremum over real angles theta of the norm of the trigonometric series P_q(q_new, theta) = 2 * sum_{n >= 0} q_new^(n(n+1)/2) cos((2n+1) theta) at one explicitly specified complex parameter q_new = (qx_new + i * qy_new) / 10^102. Combined with the unformalized scaling identity of Theorem 2.8 in He and Tang (arXiv:2602.12217), this fixed-parameter inequality yields the same lower bound on the Erdos maximum-term constant C_51a (optimizationproblems 51a / Erdos Problem #513)."
   authors:
     - "Nakul Tiruviluamala"
   license: "MIT"
@@ -17,18 +17,37 @@ classification:
     - "26D15"
 
 sources:
-  - title: "Certificate for C_51a_v2"
+  - title: "Exact rational/integer certificate for C_51a_v2"
     authors:
       - "Nakul Tiruviluamala"
     id: "https://github.com/theslyprofessor/opt-certs-2026-12/tree/059163751e408b5b9ebebb0ce750ddda023480d0/C_51a_v2"
     type: "other"
-    location: "https://github.com/theslyprofessor/opt-certs-2026-12/tree/059163751e408b5b9ebebb0ce750ddda023480d0/C_51a_v2"
+    location: "C_51a_v2 (commit 059163751e408b5b9ebebb0ce750ddda023480d0)"
     relationship: "formalizes"
-    author_endorsement: "authored"
-    note: "Exact certificate formalized in this repository."
+    author_endorsement: "participated"
+    note: "Exact 100-digit rational/integer Bernstein subdivision certificate and parameter q_new formalized in this repository."
+  - title: "Generalizing the Clunie--Hayman construction in an Erdős maximum-term problem"
+    authors:
+      - "Yixin He"
+      - "Quanyu Tang"
+    id: "https://arxiv.org/abs/2602.12217"
+    type: "preprint"
+    location: "Theorem 2.8 (arXiv:2602.12217, 12 Feb 2026)"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Proves the scaling identity beta(f_{K, epsilon}) = (max_theta |P_q(epsilon/K, theta)|)^(-1) linking the fixed-parameter trigonometric series bound formalized here to a lower bound on the Erdos maximum-term constant C_51a. Theorem 2.8 is cited as an external mathematical step and is not formalized in this Lean development."
+  - title: "Optimization Constants in Mathematics: Constant 51a (Erdős maximum-term constant)"
+    authors:
+      - "Terence Tao"
+    id: "https://github.com/teorth/optimizationproblems/blob/main/constants/51a.md"
+    type: "web post"
+    location: "constants/51a.md"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Problem definition and benchmark table for the Erdos maximum-term constant C_51a (Erdos Problem #513)."
 
 status:
-  scope: "Proves PalomarBase.C_51a_v2.c51a_v2_inv_sup_ge in Solution.lean without importing Challenge.lean, using only [propext, Classical.choice, Quot.sound] and zero sorry."
+  scope: "Proves PalomarBase.C_51a_v2.c51a_v2_inv_sup_ge (B_new <= (iSup theta : R, ||P_q q_new theta||)^(-1)) in Solution.lean without importing Challenge.lean, using only [propext, Classical.choice, Quot.sound] and zero sorry. The transfer to C_51a uses the unformalized Theorem 2.8 of He and Tang (arXiv:2602.12217)."
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -52,4 +71,4 @@ review:
 automation:
   methods:
     - method: "agent"
-      prompting_notes: "Prepared with AI assistance under Nakul Tiruviluamala direction, review, and verification."
+      prompting_notes: "AI coding agents assisted in generating the high-precision parameter search, Bernstein certificate data, and Lean 4 proof scripts. Nakul Tiruviluamala directed the methodology, verified the theorem statement and external mathematical connection, and checked all Lean 4 and Palomar preflight runs."
